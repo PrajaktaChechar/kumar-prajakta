@@ -14,18 +14,31 @@ document.querySelectorAll('[data-o]').forEach(function(m){m.addEventListener('cl
 document.querySelectorAll('.ph').forEach(function(m){m.addEventListener('click',function(){if(m.querySelector('img')){var im=m.querySelector('img').cloneNode();im.style.cssText='display:block;width:auto;height:auto;max-width:96vw;max-height:86svh;border-radius:2px';sl.replaceChildren(im);sl.parentNode.style.width='auto';ov.hidden=false}})});
 ov.addEventListener('click',function(){ov.hidden=true});
 document.querySelectorAll('[data-from]').forEach(function(i){var s=document.querySelector(i.getAttribute('data-from'));if(s)i.src=s.src});
-function getA(){return(window.claude&&claude.use)?claude.use('assets').catch(function(){return null}):Promise.resolve(null)}
-function loadHost(){getA().then(function(a){if(!a)return;return claude.use('user').then(function(u){return u&&u.canEdit()}).then(function(can){if(!can)return;return a.list().then(function(r){var g=document.getElementById('hg');g.textContent='';var n=0;r.assets.forEach(function(x){if(!/^image\//.test(x.contentType))return;n++;var i=document.createElement('img');i.src=x.url;i.loading='lazy';i.alt='Guest photo';g.appendChild(i)});document.getElementById('hn').textContent=n+' photos';document.getElementById('host').hidden=false})})}).catch(function(){})}
-loadHost();
+/* ===== PHOTO UPLOAD -> your Google Drive folder (via a free Google Apps Script) =====
+   Paste your Apps Script "Web app" URL below (see google-drive-upload.gs for the steps). */
+var APPS_SCRIPT_URL='';
 var pk=document.getElementById('pk'),pl=document.getElementById('pl'),pm=document.getElementById('pm'),pbw=document.getElementById('pbw'),pb=document.getElementById('pbar'),pt=document.getElementById('ptxt');
-pk.addEventListener('change',async function(){var fs=Array.prototype.slice.call(pk.files);pk.value='';if(!fs.length)return;pm.hidden=true;var a=await getA();
- if(!a){pm.hidden=false;pm.textContent='Photo uploads are not available on this link yet.';return}
- var done=0,ok=0;pbw.hidden=false;pb.style.width='0%';pt.textContent='0 of '+fs.length+' uploaded';
- for(var k=0;k<fs.length;k++){var f=fs[k],r=document.createElement('div');r.className='pr';var n=document.createElement('span');n.className='pn';n.textContent=f.name;var bar=document.createElement('div');bar.className='pbx busy';bar.appendChild(document.createElement('i'));var t=document.createElement('b');r.appendChild(n);r.appendChild(bar);r.appendChild(t);pl.insertBefore(r,pl.firstChild);
-  try{if(!/^image\//.test(f.type))throw{code:'unsupported_type'};await a.upload(f);bar.className='pbx';t.textContent='✓';ok++}catch(e){bar.className='pbx bad';t.textContent='✕';r.title=(e&&e.code)||'failed'}
+function prep(f){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){var s=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b?{blob:b,type:'image/jpeg',name:f.name.replace(/\.[^.]+$/,'')+'.jpg'}:{blob:f,type:f.type,name:f.name})},'image/jpeg',.88)};
+ im.onerror=function(){URL.revokeObjectURL(u);res({blob:f,type:f.type,name:f.name})};im.src=u})}
+function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=function(){rej(new Error('read failed'))};r.readAsDataURL(blob)})}
+function send(body,onp){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('POST',APPS_SCRIPT_URL);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+ x.upload.onprogress=function(e){if(e.lengthComputable)onp(e.loaded/e.total)};
+ x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.ok)res();else rej(new Error(j.error||'rejected'))}catch(e){rej(new Error('HTTP '+x.status))}};
+ x.onerror=function(){rej(new Error('network'))};x.send(body)})}
+pk.addEventListener('change',async function(){var fs=Array.prototype.slice.call(pk.files);pk.value='';if(!fs.length)return;pm.hidden=true;
+ if(!APPS_SCRIPT_URL){pm.hidden=false;pm.textContent='Photo upload is not set up yet. Please use the WhatsApp option below.';return}
+ var done=0,ok=0,lastErr='';pbw.hidden=false;pb.style.width='0%';pt.textContent='0 of '+fs.length+' uploaded';
+ for(var k=0;k<fs.length;k++){var f=fs[k],r=document.createElement('div');r.className='pr';var n=document.createElement('span');n.className='pn';n.textContent=f.name;var bar=document.createElement('div');bar.className='pbx';var fill=document.createElement('i');fill.style.width='0%';bar.appendChild(fill);var t=document.createElement('b');r.appendChild(n);r.appendChild(bar);r.appendChild(t);pl.insertBefore(r,pl.firstChild);
+  try{if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name))throw new Error('not an image');
+   var p=await prep(f);if(p.blob.size>20*1024*1024)throw new Error('too large');
+   var body=JSON.stringify({name:Date.now()+'_'+p.name,type:p.type||'image/jpeg',data:await b64(p.blob)});
+   await send(body,function(q){fill.style.width=Math.round(q*100)+'%';pb.style.width=((done+q)/fs.length*100)+'%'});
+   fill.style.width='100%';t.textContent='✓';ok++}
+  catch(e){bar.className='pbx bad';fill.style.width='100%';t.textContent='✕';lastErr=e.message||'failed';r.title=lastErr}
   done++;pb.style.width=(done/fs.length*100)+'%';pt.textContent=ok+' of '+fs.length+' uploaded'}
- if(ok<fs.length){pm.hidden=false;pm.textContent=(fs.length-ok)+' photo(s) could not be uploaded (unsupported type or too large). Tap above to try again.'}
- loadHost()});
+ if(ok<fs.length){pm.hidden=false;pm.textContent=(fs.length-ok)+' photo(s) could not be uploaded ['+lastErr+']. Tap above to try again, or use WhatsApp.'}
+});
 var wn=document.getElementById('wn'),wm=document.getElementById('wm'),ws=document.getElementById('wsend');
 ws.addEventListener('click',function(e){var ok=wn.value.trim()&&wm.value.trim();document.getElementById('werr').hidden=!!ok;if(!ok){e.preventDefault();return}ws.href='https://wa.me/919130111660?text='+encodeURIComponent('Wishes for Prajakta & Kumar \ud83c\udf38\n\n'+wm.value.trim()+'\n\n\u2014 '+wn.value.trim())});
 }catch(e){document.querySelectorAll('.grow,.drop,.rise,.fade,.w').forEach(function(x){x.style.opacity=1;x.style.transform='none'})}
