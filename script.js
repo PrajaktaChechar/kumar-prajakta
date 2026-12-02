@@ -67,3 +67,9 @@ ws.addEventListener('click',function(e){var ok=wn.value.trim()&&wm.value.trim();
  ['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,first,{passive:true})});
  document.addEventListener('visibilitychange',function(){if(document.hidden){was=!a.paused;a.pause()}else if(was&&!off){a.play().catch(function(){})}});
 })();
+
+/* ===== Wedding countdown: 1 Jan 2027, 5:50 pm India time ===== */
+(function(){var T=new Date('2027-01-01T17:50:00+05:30').getTime(),d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s'),n=document.getElementById('cd-n'),g=document.getElementById('cdg');if(!d)return;
+ function p(x){return String(x).padStart(2,'0')}
+ function t(){var ms=T-Date.now();if(ms<=0){g.style.display='none';n.textContent=ms>-864e5?'Today is the day! 🪷':'We are married — thank you for your blessings 🪷';return}var q=Math.floor(ms/1000);d.textContent=Math.floor(q/86400);h.textContent=p(Math.floor(q%86400/3600));m.textContent=p(Math.floor(q%3600/60));s.textContent=p(q%60)}
+ t();setInterval(t,1000)})();

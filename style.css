@@ -59,3 +59,4 @@ html{scroll-snap-type:y proximity}.card{scroll-snap-align:center}
 #mbtn[hidden]{display:none}
 #mbtn.hint{animation:mpulse 1.8s ease-in-out infinite}
 @keyframes mpulse{0%,100%{box-shadow:0 0 0 0 #a8864a88}50%{box-shadow:0 0 0 10px #a8864a00}}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;width:100%;margin:3cqw 0}.cdg div{border:1px solid #d8c394;background:#fbf7ea;border-radius:2.5cqw;padding:3cqw 0;display:flex;flex-direction:column;align-items:center}.cdg b{font-family:'Cinzel Decorative',Georgia,serif;font-size:7.5cqw;font-weight:400;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}.cdg span{font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:1cqw}
