@@ -27,7 +27,7 @@ function send(body,onp){return new Promise(function(res,rej){var x=new XMLHttpRe
  x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.ok)res();else rej(new Error(j.error||'rejected'))}catch(e){rej(new Error('HTTP '+x.status))}};
  x.onerror=function(){rej(new Error('network'))};x.send(body)})}
 pk.addEventListener('change',async function(){var fs=Array.prototype.slice.call(pk.files);pk.value='';if(!fs.length)return;pm.hidden=true;
- if(!APPS_SCRIPT_URL){pm.hidden=false;pm.textContent='Photo upload is not set up yet. Please use the WhatsApp option below.';return}
+ if(!APPS_SCRIPT_URL){pm.hidden=false;pm.textContent='Photo upload is not set up yet.';return}
  var done=0,ok=0,lastErr='';pbw.hidden=false;pb.style.width='0%';pt.textContent='0 of '+fs.length+' uploaded';
  for(var k=0;k<fs.length;k++){var f=fs[k],r=document.createElement('div');r.className='pr';var n=document.createElement('span');n.className='pn';n.textContent=f.name;var bar=document.createElement('div');bar.className='pbx';var fill=document.createElement('i');fill.style.width='0%';bar.appendChild(fill);var t=document.createElement('b');r.appendChild(n);r.appendChild(bar);r.appendChild(t);pl.insertBefore(r,pl.firstChild);
   try{if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name))throw new Error('not an image');
@@ -37,7 +37,7 @@ pk.addEventListener('change',async function(){var fs=Array.prototype.slice.call(
    fill.style.width='100%';t.textContent='✓';ok++}
   catch(e){bar.className='pbx bad';fill.style.width='100%';t.textContent='✕';lastErr=e.message||'failed';r.title=lastErr}
   done++;pb.style.width=(done/fs.length*100)+'%';pt.textContent=ok+' of '+fs.length+' uploaded'}
- if(ok<fs.length){pm.hidden=false;pm.textContent=(fs.length-ok)+' photo(s) could not be uploaded ['+lastErr+']. Tap above to try again, or use WhatsApp.'}
+ if(ok<fs.length){pm.hidden=false;pm.textContent=(fs.length-ok)+' photo(s) could not be uploaded ['+lastErr+']. Tap above to try again.'}
 });
 var wn=document.getElementById('wn'),wm=document.getElementById('wm'),ws=document.getElementById('wsend');
 ws.addEventListener('click',function(e){var ok=wn.value.trim()&&wm.value.trim();document.getElementById('werr').hidden=!!ok;if(!ok){e.preventDefault();return}ws.href='https://wa.me/919130111660?text='+encodeURIComponent('Wishes for Prajakta & Kumar \ud83c\udf38\n\n'+wm.value.trim()+'\n\n\u2014 '+wn.value.trim())});
