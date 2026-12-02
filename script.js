@@ -1,6 +1,6 @@
 var PHOTOS=["assets/img-16.jpg"];/* add your photo URLs here, e.g. ["https://.../1.jpg"] */
 try{
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.35});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');else if(e.intersectionRatio===0)e.target.classList.remove('in')})},{threshold:[0,.25]});
 document.querySelectorAll('.card').forEach(function(c){io.observe(c)});
 var sh=document.getElementById('sh');"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥".split(' ').forEach(function(w,i){var s=document.createElement('span');s.className='w';s.style.setProperty('--d',(0.8+i*.35)+'s');s.textContent=w+' ';sh.appendChild(s)});
 document.getElementById('om').classList.add('w');
@@ -42,3 +42,28 @@ pk.addEventListener('change',async function(){var fs=Array.prototype.slice.call(
 var wn=document.getElementById('wn'),wm=document.getElementById('wm'),ws=document.getElementById('wsend');
 ws.addEventListener('click',function(e){var ok=wn.value.trim()&&wm.value.trim();document.getElementById('werr').hidden=!!ok;if(!ok){e.preventDefault();return}ws.href='https://wa.me/919130111660?text='+encodeURIComponent('Wishes for Prajakta & Kumar \ud83c\udf38\n\n'+wm.value.trim()+'\n\n\u2014 '+wn.value.trim())});
 }catch(e){document.querySelectorAll('.grow,.drop,.rise,.fade,.w').forEach(function(x){x.style.opacity=1;x.style.transform='none'})}
+
+/* ===== QR code: guests scan it to open this photo-upload page on their phone ===== */
+(function(){var qb=document.getElementById('qrbtn');if(!qb)return;
+ if(!window.QRCode){qb.hidden=true;return}
+ qb.addEventListener('click',function(){
+  var u=location.href.split('#')[0]+'#cp';
+  var w=document.createElement('div');w.style.cssText='background:#fff;padding:6vw;border-radius:3vw;text-align:center;color:#3e3f1f;max-width:86vw;font-family:Georgia,serif';
+  var q=document.createElement('div');q.style.cssText='display:flex;justify-content:center';w.appendChild(q);
+  new QRCode(q,{text:u,width:240,height:240,colorDark:'#3e3f1f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  var c=document.createElement('p');c.textContent='Scan to open the photo upload page';c.style.cssText='margin:3vw 0 0;font-size:4.2vw';w.appendChild(c);
+  var d=document.createElement('a');d.textContent='Download QR image';d.style.cssText='display:inline-block;margin-top:3vw;font-size:3.6vw;color:#3e3f1f;text-decoration:underline';d.download='wedding-photo-upload-qr.png';d.href='#';
+  d.addEventListener('click',function(e){e.stopPropagation();var cv=q.querySelector('canvas');if(cv)d.href=cv.toDataURL('image/png')});w.appendChild(d);
+  document.getElementById('sl').parentNode.style.width='auto';document.getElementById('sl').replaceChildren(w);document.getElementById('ov').hidden=false});
+})();
+
+/* ===== Wedding music: put your track at assets/music.mp3 ===== */
+(function(){var a=document.getElementById('bgm'),b=document.getElementById('mbtn');if(!a||!b)return;
+ var off=false,was=false;a.volume=.6;
+ function ui(){b.textContent=a.paused?'🔇':'🔊';b.setAttribute('aria-label',a.paused?'Play music':'Pause music');b.classList.toggle('hint',a.paused&&!off)}
+ a.addEventListener('error',function(){b.hidden=true});a.addEventListener('play',ui);a.addEventListener('pause',ui);ui();
+ b.addEventListener('click',function(e){e.stopPropagation();if(a.paused){off=false;a.play().catch(function(){})}else{off=true;a.pause()}});
+ function first(){if(!off&&a.paused)a.play().catch(function(){});['touchend','click','keydown'].forEach(function(t){document.removeEventListener(t,first)})}
+ ['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,first,{passive:true})});
+ document.addEventListener('visibilitychange',function(){if(document.hidden){was=!a.paused;a.pause()}else if(was&&!off){a.play().catch(function(){})}});
+})();

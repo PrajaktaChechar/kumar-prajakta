@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prajakta &amp; Kumar · Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to the wedding of Prajakta &amp; Kumar · 1 January 2027 · Kolhapur">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prajakta &amp; Kumar · Wedding Invitation">
+<meta property="og:description" content="You are warmly invited to our wedding · 1 January 2027 · Kolhapur">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/og-image.jpg">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf5e6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
@@ -20,13 +28,11 @@
   <p class="sm" style="font-size:3cqw">Tap the date to add it to your calendar</p><p id="calp" hidden style="margin-top:2.5cqw"><a class="pill" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prajakta+%26+Kumar+Wedding&dates=20270101T175000/20270101T203000&ctz=Asia/Kolkata&location=Shri+Swami+Samarth+Multi+Purpose+Hall,+Kerle,+Kolhapur&details=You+are+warmly+invited+to+the+wedding+of+Prajakta+and+Kumar." onclick="event.stopPropagation()">Add to Google Calendar</a></p><p style="font-size:4.4cqw;margin-top:2cqw">Kolhapur</p></div></div><img src="assets/img-07.webp" alt=""><div class="hint sm">Tap the scroll to open</div></div>
 </section>
 
-<!--
 <section class="card" id="c3">
  <div class="pos" style="top:0;left:62%;width:22%"><img class="drop" src="assets/img-08.webp" alt=""></div>
  <div class="pos" style="bottom:0;left:0;width:100%"><img class="rise" src="assets/img-09.webp" alt=""></div>
  <div class="mid fade" style="padding-bottom:18%"><div class="sm" style="font-size:4cqw">With the blessings of</div><div class="h" style="font-size:6.2cqw">Lt. Shri. Keraba Chechar</div><div class="gold" style="font-size:2.4cqw">and</div><div class="h" style="font-size:6.2cqw">Lt. Smt. Aakatai Chechar</div></div>
-</section> 
--->
+</section>
 
 <section class="card" id="c4">
  <div class="pos tl"><img class="grow" src="assets/img-04.webp" alt=""></div><div class="pos br"><img class="grow" src="assets/img-05.webp" alt=""></div>
@@ -46,14 +52,12 @@
  <div class="sw sm fade">Swipe sideways · tap a card to open it</div>
 </section>
 
-<!--
 <section class="card" id="c6">
  <div class="pos tr"><img class="grow" src="assets/img-04.webp" alt=""></div>
  <div class="mid" style="justify-content:flex-start;padding-top:7%"><div class="gold">Before the vows</div><div class="h" style="font-size:7cqw">Pre-wedding Shoot</div></div>
  <div class="row photos fade" id="ph" style="top:24%"></div>
  <div class="sw sm fade">Tap the photo to open it</div>
 </section>
--->
 
 <section class="card" id="cw">
  <div class="pos tr"><img class="grow" data-from="#c2 .tl img" alt=""></div>
@@ -65,17 +69,16 @@
   <p id="werr" class="sm" hidden>Please add your name and a message.</p><p class="sm" style="font-size:3cqw">Opens WhatsApp with your message ready to send</p></div>
 </section>
 
-<!--
 <section class="card" id="cp">
  <div class="pos tr"><img class="grow" data-from="#c2 .tl img" alt=""></div>
  <div class="pos" style="bottom:0;left:0;width:100%"><img class="rise" data-from="#c3 img.rise" alt=""></div>
  <div class="mid fade" style="padding-bottom:13%;gap:2.6cqw"><div class="gold">For Prajakta &amp; Kumar</div><div class="h" style="font-size:7cqw">Share your photos</div>
   <div class="sm">Clicked a lovely moment of the couple?<br>Add it to their wedding album</div>
   <label class="dz"><input id="pk" type="file" accept="image/*" multiple style="display:none">📷 Tap to add photos of the couple<small>you can pick several at once</small></label>
+  <button type="button" class="pill" id="qrbtn" style="font-size:3.6cqw">Show QR code to share this page</button>
   <div id="pbw" hidden style="width:100%"><div class="tot"><i id="pbar"></i></div><div class="sm" id="ptxt" style="font-size:3.4cqw;margin-top:1cqw"></div></div>
   <div id="pl"></div><div class="sm" id="pm" hidden style="font-size:3.4cqw;color:#b5483c"></div></div>
 </section>
--->
 
 <section class="card rsvp" id="c7">
  <div class="pos tr"><img class="grow" src="assets/img-04.webp" alt=""></div><div class="pos bl"><img class="grow" src="assets/img-05.webp" alt=""></div>
@@ -90,4 +93,7 @@
 </section>
 
 <div id="ov" hidden><div class="slot"><button class="x" aria-label="Close">×</button><div id="sl"></div></div></div>
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<button type="button" id="mbtn" aria-label="Play music">🔇</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script></body></html>
